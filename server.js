@@ -26,8 +26,17 @@ const __dirname = path.dirname(__filename);
 // connection. Configurable via env so staging/production can differ from
 // local dev without editing code.
 
-const allowedOrigins = process.env.CORS_ORIGINS
-  || "http://localhost:5173,https://hr-report-system-frontend.vercel.app"
+// const allowedOrigins = process.env.CORS_ORIGINS
+//   || "http://localhost:5173,https://hr-report-system-frontend.vercel.app"
+//   .split(",")
+//   .map((origin) => origin.trim())
+//   .filter(Boolean);
+
+const corsOriginsEnv =
+  process.env.CORS_ORIGINS ||
+  "http://localhost:5173,https://hr-report-system-frontend.vercel.app";
+
+const allowedOrigins = corsOriginsEnv
   .split(",")
   .map((origin) => origin.trim())
   .filter(Boolean);
