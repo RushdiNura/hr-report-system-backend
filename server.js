@@ -25,17 +25,12 @@ const __dirname = path.dirname(__filename);
 // Frontend origins allowed to call this API and to open a Socket.io
 // connection. Configurable via env so staging/production can differ from
 // local dev without editing code.
-const allowedOrigins =
-  process.env.CORS_ORIGINS ||
-  "http://localhost:5173"
-    .split(",")
-    .map((origin) => origin.trim())
-    .filter(Boolean);
-// const allowedOrigins = process.env.CORS_ORIGINS
-//   || "http://localhost:5173,https://hr-report-frontend.onrender.com"
-//   .split(",")
-//   .map((origin) => origin.trim())
-//   .filter(Boolean);
+
+const allowedOrigins = process.env.CORS_ORIGINS
+  || "http://localhost:5173,https://hr-report-system-frontend.vercel.app"
+  .split(",")
+  .map((origin) => origin.trim())
+  .filter(Boolean);
 
 const corsOptions = {
   origin: allowedOrigins,
