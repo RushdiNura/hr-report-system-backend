@@ -32,7 +32,7 @@ const __dirname = path.dirname(__filename);
 //   .map((origin) => origin.trim())
 //   .filter(Boolean);
 
-app.set('trust proxy', 1);
+app.set("trust proxy", 1);
 
 const corsOriginsEnv =
   process.env.CORS_ORIGINS ||
