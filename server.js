@@ -32,6 +32,8 @@ const __dirname = path.dirname(__filename);
 //   .map((origin) => origin.trim())
 //   .filter(Boolean);
 
+app.set('trust proxy', 1);
+
 const corsOriginsEnv =
   process.env.CORS_ORIGINS ||
   "http://localhost:5173,https://hr-report-system-frontend.vercel.app";
