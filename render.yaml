@@ -1,0 +1,34 @@
+services:
+  - type: web
+    name: hr-reports-backend
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: PORT
+        value: 5000
+      - key: MONGO_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+
+# Notes:
+# - `sync: false` means Render will prompt you to fill these in yourself in
+#   the dashboard rather than storing a value here — correct for secrets.
+# - JWT_SECRET uses generateValue so Render creates a strong random one
+#   automatically; you don't need to generate/paste it yourself.
+# - `plan: free` has NO persistent disk — if you're using the local-storage
+#   report generation code, uploaded/generated files will be lost on every
+#   redeploy under this plan. Change `plan` to a paid tier and add a `disks:`
+#   section (see Render's docs on Disks) if you need files to survive
+#   redeploys, or switch report storage to Cloudinary/S3/R2 instead.
