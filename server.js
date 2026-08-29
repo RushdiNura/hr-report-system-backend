@@ -127,7 +127,7 @@ app.use((err, req, res, next) => {
     return res.status(400).json({ message: err.message });
   }
 
-  // Mongoose schema validation — safe to summarize back to the user.
+  // Mongoose schema validation — safe to summarize back to the user
   if (err.name === "ValidationError") {
     const details = Object.values(err.errors).map((e) => e.message);
     return res.status(400).json({ message: "Invalid data.", errors: details });
