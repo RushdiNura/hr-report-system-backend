@@ -90,17 +90,11 @@ if (!fs.existsSync("uploads/reports")) {
   fs.mkdirSync("uploads/reports");
 }
 
-// Health check for deployment platforms (Render, etc.) — deliberately does
-// NOT depend on the database, so it reflects "is the process alive" rather
-// than "is the DB reachable."
 app.get("/api/health", (req, res) => {
   res.json({ status: "ok", uptime: process.uptime() });
 });
 
-// Everything below this point needs the database. Fail fast with a clear,
-// honest 503 rather than letting each controller hit its own confusing
-// Mongoose timeout/error — see the comment in src/config/db.js for why we
-// don't crash the process when the initial connection fails.
+
 const dbGuard = (req, res, next) => {
   if (mongoose.connection.readyState !== 1) {
     return res.status(503).json({
@@ -116,9 +110,7 @@ app.use("/api/auth", dbGuard, authRoutes);
 app.use("/api/reports", dbGuard, reportRoutes);
 app.use("/api/employees", dbGuard, employeeRoutes);
 
-// Global error handler. Kept last, after all routes.
-// Never forward raw error messages to the client in production — they can
-// leak internal details (DB structure, file paths, library names).
+
 app.use((err, req, res, next) => {
   console.error("Error:", err);
 
@@ -130,8 +122,7 @@ app.use((err, req, res, next) => {
     return res.status(400).json({ message });
   }
 
-  // fileFilter in reportRoutes.js throws a plain Error with a message that's
-  // already safe to show the user (it doesn't contain internals).
+
   if (err.message?.startsWith("Unsupported file type")) {
     return res.status(400).json({ message: err.message });
   }
