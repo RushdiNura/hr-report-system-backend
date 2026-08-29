@@ -22,7 +22,6 @@ export const register = async (req, res, next) => {
       role: role === "hr" ? "hr" : "head",
     };
 
-    // Only assign qindeessaa if the user is NOT an HR
     if (userFields.role !== "hr") {
       userFields.qindeessaa = qindeessaa || "foddaa1";
     }
@@ -70,10 +69,6 @@ export const login = async (req, res, next) => {
 };
 
 export const logout = async (req, res) => {
-  // Stateless JWTs: there's nothing to invalidate server-side. The client
-  // is responsible for discarding the token. This endpoint exists mainly
-  // so the frontend has a consistent place to call and to leave room for
-  // a token-blacklist/refresh-token approach later if needed.
   res.json({ message: "Logged out successfully" });
 };
 
